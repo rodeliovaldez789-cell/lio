@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your baby has a message to you</title>
+
+<style>
+body{
+    background:#ffd6e7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+.container{
+    text-align:center;
+}
+
+.envelope{
+    width:220px;
+    height:140px;
+    background:#ff4d6d;
+    position:relative;
+    cursor:pointer;
+    margin:auto;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-top:70px solid #ff758f;
+    transition:0.5s;
+}
+
+.letter{
+    width:200px;
+    height:220px;
+    background:white;
+    position:absolute;
+    top:10px;
+    left:10px;
+    padding:10px;
+    box-sizing:border-box;
+    transform:translateY(60px);
+    transition:0.6s;
+    opacity:0;
+    text-align:center;
+    border-radius:5px;
+}
+
+.letter img{
+    width:100%;
+    border-radius:5px;
+    margin-bottom:5px;
+}
+
+.open .letter{
+    transform:translateY(-120px);
+    opacity:1;
+}
+
+.open.envelope:before{
+    transform:rotateX(180deg);
+}
+
+h3{
+    color:#ff4d6d;
+    margin:5px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="envelope" onclick="openLetter(this)">
+    <div class="letter">
+        <img src="yourpicture.jpg">
+        <h3>My Baby ❤️</h3>
+        <p>
+        Imissssssyouuuuuuuu sooooo muccchhhhhh babyyyyyyyy 💖
+        </p>
+    </div>
+</div>
+
+<p>Click the envelope 💌</p>
+</div>
+
+<audio id="music">
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openLetter(element){
+    element.classList.toggle("open");
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
